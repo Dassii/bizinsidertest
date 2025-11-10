@@ -1,0 +1,390 @@
+---
+
+### Single-file template (save as `index.html`)
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AfricaWire — African News & Analysis</title>
+  <meta name="description" content="AfricaWire — independent news and insights from across Africa." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Basic reset */
+    :root{
+      --bg:#ffffff;
+      --text:#0f1724;
+      --muted:#6b7280;
+      --accent:#ff6b00; /* accent color - change to brand */
+      --card:#f8fafc;
+      --max-width:1200px;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(15,23,36,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:linear-gradient(180deg,#fbfdff 0%, #ffffff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Layout container */
+    .container{
+      max-width:var(--max-width);
+      margin:28px auto;
+      padding:0 18px;
+    }
+
+    /* Header & Nav */
+    header.site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#ff8a3d,#ff3d6e);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-family:Merriweather;
+      box-shadow:var(--shadow);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav.top-nav{
+      display:flex;gap:14px;align-items:center;font-weight:600;font-size:14px;
+    }
+    nav.top-nav a{color:var(--muted)}
+    .cta{
+      background:var(--accent);color:white;padding:8px 14px;border-radius:8px;font-weight:700;
+      box-shadow:0 6px 18px rgba(255,107,0,0.18);
+    }
+
+    /* Breaking ticker */
+    .ticker{
+      display:flex;align-items:center;gap:12px;background:#fff6f1;border:1px solid rgba(255,107,0,0.08);
+      padding:8px 12px;border-radius:8px;margin-bottom:18px;font-size:13px;color:#7a2f00;
+    }
+    .ticker b{color:var(--accent);}
+
+    /* Main layout */
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .hero-main{
+      background:white;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);
+    }
+    .hero-main .media{height:320px;background:#e8eef6;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .hero-main .content{padding:18px}
+    .hero-main .eyebrow{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+    .hero-main h2{margin:0 0 12px 0;font-size:22px;line-height:1.12}
+    .hero-main p{margin:0;color:var(--muted);font-size:15px}
+
+    .hero-side{
+      display:grid;gap:12px;
+    }
+    .side-card{
+      background:linear-gradient(180deg,#ffffff,#fbfbfd);
+      border-radius:10px;padding:12px;box-shadow:var(--shadow);
+    }
+    .side-card h3{margin:0 0 8px 0;font-size:15px}
+    .side-card .mini{display:flex;gap:12px;align-items:center}
+
+    /* Featured grid */
+    .featured{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .card{
+      background:white;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+    }
+    .card .thumb{height:150px;background:#f0f4f8;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .card .meta{padding:12px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .card .meta .cat{font-size:12px;color:var(--accent);font-weight:700}
+    .card h4{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Article list */
+    .articles{
+      margin-top:8px;
+    }
+    .article-row{
+      display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;
+      align-items:center;
+    }
+    .article-thumb{width:140px;height:90px;background:#f4f7fb;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .article-info h5{margin:0 0 6px 0;font-size:14px}
+    .article-info p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Sidebar */
+    aside.sidebar .widget{background:white;border-radius:10px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+    .trending li{list-style:none;padding:8px 0;border-bottom:1px solid #f1f5f9}
+    .newsletter input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-bottom:8px}
+
+    /* Footer */
+    footer.site-footer{margin-top:28px;padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid #f1f5f9}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .layout{grid-template-columns:1fr 320px}
+      .featured{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr}
+      .hero-main .media{height:220px}
+    }
+    @media (max-width:720px){
+      .layout{grid-template-columns:1fr}
+      .featured{grid-template-columns:1fr}
+      nav.top-nav{display:none}
+      .container{padding:0 14px}
+      .brand h1{font-size:16px}
+      .hero-main .media{height:160px}
+      .hero-main h2{font-size:18px}
+      .card .thumb{height:180px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="brand" aria-label="AfricaWire">
+        <div class="logo" aria-hidden="true">AW</div>
+        <div>
+          <h1>AfricaWire</h1>
+          <p>News & analysis from across Africa</p>
+        </div>
+      </div>
+
+      <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <a href="#">Home</a>
+        <a href="#">Politics</a>
+        <a href="#">Business</a>
+        <a href="#">Tech</a>
+        <a href="#">Culture</a>
+        <a class="cta" href="#">Subscribe</a>
+      </nav>
+    </header>
+
+    <!-- Breaking ticker -->
+    <div class="ticker" role="note" aria-live="polite">
+      <strong>Breaking:</strong>
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;width:82%;">Elections in Country X: Voter turnout surprises observers — live updates and analysis.</span>
+    </div>
+
+    <!-- Main layout -->
+    <main class="layout" role="main">
+
+      <!-- Left column -->
+      <section>
+
+        <!-- Hero area -->
+        <div class="hero" aria-labelledby="top-story">
+          <article class="hero-main" id="top-story" aria-label="Top story">
+            <div class="media" role="img" aria-label="Photo: Top story image">[Hero Image]</div>
+            <div class="content">
+              <div class="eyebrow">FEATURE</div>
+              <h2>How Local Innovators Are Rewriting Africa's Tech Narrative</h2>
+              <p>From Lagos to Nairobi, founders are building resilient solutions — here’s how a generation of entrepreneurs is reshaping industries across the continent.</p>
+            </div>
+          </article>
+
+          <aside class="hero-side" aria-label="Top picks and updates">
+            <div class="side-card">
+              <h3>Editor's Pick</h3>
+              <div class="mini">
+                <div style="flex:1">
+                  <strong>Renewable energy startup scales rapidly</strong>
+                  <div style="font-size:13px;color:var(--muted)">By A. Okoro • 2 hours ago</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h3>Latest Briefs</h3>
+              <ul style="margin:0;padding:0;list-style:none">
+                <li style="padding:8px 0;border-top:1px dashed #f1f5f9">Country Y signs a new trade agreement</li>
+                <li style="padding:8px 0;border-top:1px dashed #f1f5f9">Urban farming startups attract funding</li>
+                <li style="padding:8px 0;border-top:1px dashed #f1f5f9">Mobile banking adoption rises</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Featured articles -->
+        <section class="featured" aria-label="Featured stories">
+          <article class="card">
+            <div class="thumb">[Image]</div>
+            <div class="meta">
+              <div class="cat">BUSINESS</div>
+              <h4>Startups turning waste into opportunity</h4>
+              <p>How creative entrepreneurs build circular businesses and find investors who care.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">[Image]</div>
+            <div class="meta">
+              <div class="cat">TECH</div>
+              <h4>AI labs emerge across African universities</h4>
+              <p>Research hubs and startups work together to solve local problems with machine learning.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">[Image]</div>
+            <div class="meta">
+              <div class="cat">SOCIETY</div>
+              <h4>Community media rebuilding trust in news</h4>
+              <p>Local outlets blend citizen reporting with ethical standards to inform communities.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent articles list -->
+        <section class="articles" aria-label="Recent articles">
+          <div class="article-row">
+            <div class="article-thumb">[Img]</div>
+            <div class="article-info">
+              <h5>How microfinance fuels women entrepreneurs</h5>
+              <p style="color:var(--muted)">By S. Mensah • 4h — Small, targeted loans are changing livelihoods in rural regions.</p>
+            </div>
+          </div>
+
+          <div class="article-row">
+            <div class="article-thumb">[Img]</div>
+            <div class="article-info">
+              <h5>City transit projects accelerate next year</h5>
+              <p style="color:var(--muted)">By L. Ndlovu • 6h — Public-private partnerships plan to tackle congestion and pollution.</p>
+            </div>
+          </div>
+
+          <div class="article-row">
+            <div class="article-thumb">[Img]</div>
+            <div class="article-info">
+              <h5>Local fashion brands go global</h5>
+              <p style="color:var(--muted)">By R. Abebe • 1d — Designers leverage social platforms to reach international customers.</p>
+            </div>
+          </div>
+
+        </section>
+
+      </section>
+
+      <!-- Right column (sidebar) -->
+      <aside class="sidebar" role="complementary" aria-label="Sidebar">
+        <div class="widget">
+          <h3>Trending</h3>
+          <ul class="trending" style="padding:0;margin:0">
+            <li><strong>1.</strong> Election update: key takeaways</li>
+            <li><strong>2.</strong> Fintech growth: top players</li>
+            <li><strong>3.</strong> Agri-tech innovations</li>
+            <li><strong>4.</strong> Energy startups to watch</li>
+          </ul>
+        </div>
+
+        <div class="widget newsletter">
+          <h3>Get the newsletter</h3>
+          <p style="margin:0 0 8px 0;color:var(--muted)">Daily headlines and exclusive analysis in your inbox.</p>
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter" />
+          <button style="width:100%;padding:10px;border-radius:8px;background:var(--accent);color:white;border:0;font-weight:700">Subscribe</button>
+        </div>
+
+        <div class="widget">
+          <h3>Categories</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            <a href="#" style="padding:6px 8px;border-radius:6px;background:#f4f8fb;font-size:13px">Business</a>
+            <a href="#" style="padding:6px 8px;border-radius:6px;background:#f4f8fb;font-size:13px">Tech</a>
+            <a href="#" style="padding:6px 8px;border-radius:6px;background:#f4f8fb;font-size:13px">Politics</a>
+            <a href="#" style="padding:6px 8px;border-radius:6px;background:#f4f8fb;font-size:13px">Culture</a>
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:var(--max-width);margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <strong>AfricaWire</strong><div style="color:var(--muted)">Independent reporting across Africa</div>
+          </div>
+          <nav style="display:flex;gap:12px">
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Advertise</a>
+            <a href="#">Privacy</a>
+          </nav>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="color:var(--muted)">© <span id="year"></span> AfricaWire — All rights reserved.</div>
+          <div style="color:var(--muted)">Built with care • Local journalism</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Small JS: set year and simple ticker effect (non-blocking)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple scrolling ticker animation: rotates text snippets (fallback if JS available)
+    (function initTicker(){
+      const ticker = document.querySelector('.ticker span');
+      if(!ticker) return;
+      const messages = [
+        'Elections in Country X: live updates and analysis.',
+        'Fintech funding in West Africa reaches new highs.',
+        'Urban farming startups attract international grants.'
+      ];
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % messages.length;
+        ticker.style.opacity = 0;
+        setTimeout(()=> {
+          ticker.textContent = messages[idx];
+          ticker.style.opacity = 1;
+        }, 300);
+      }, 5000);
+    })();
+  </script>
+</body>
+</html>
+```
+
+---
+
+
